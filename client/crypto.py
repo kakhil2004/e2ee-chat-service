@@ -3,7 +3,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-import os
+import os 
 
 from dataclasses import dataclass, field
 
@@ -34,7 +34,7 @@ def generate_user():
     )
     spk_sig = ik_sign_priv.sign(spk_pub_bytes)
     opks = {}
-    for i in range(10):
+    for i in range(100):
         opks[i] = X25519PrivateKey.generate()
     
     return UserKeys(ik_sign_priv, ik_priv, spk_priv, spk_sig, opks)
